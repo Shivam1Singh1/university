@@ -1,0 +1,16 @@
+.error-boundary {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    text-align: center;
+    color: var(--color-heading);
+}
+
+.error-boundary p {
+    color: var(--color-body);
+    margin-bottom: 10px;
+}

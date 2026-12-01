@@ -19,7 +19,7 @@
 }
 
 .botn {
-    background-color: #212EA0;
+    background-color: #212ea0;
     color: #fff;
     padding: 14px 25px;
     font-size: 16px;
@@ -41,7 +41,6 @@
     width: 20px;
     margin-left: 10px;
 }
-
 
 /*---------------Media Query-------------*/
 @media (max-width: 800px) {

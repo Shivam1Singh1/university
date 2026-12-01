@@ -1,52 +1,70 @@
-import React, { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-scroll';
 import './Navbar.css';
 import logo from '../../assets/logo.png';
-import menuIcon from '../../assets/menu-icon.png'; // Ensure the correct path to your menu icon
-import { Link } from 'react-scroll';
+import menuIcon from '../../assets/menu-icon.png';
+import { NAV_LINKS } from '../../data/site';
+
+const STICKY_AFTER_PX = 50;
+const SCROLL_DURATION_MS = 500;
 
 function Navbar() {
     const [sticky, setSticky] = useState(false);
-    const [mobileMenu, setMobileMenu] = useState(false);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     useEffect(() => {
-        const handleScroll = () => {
-            setSticky(window.scrollY > 50);
-        };
+        const handleScroll = () => setSticky(window.scrollY > STICKY_AFTER_PX);
 
-        window.addEventListener('scroll', handleScroll);
+        handleScroll(); // sync on mount, in case the page loads already scrolled
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const toggleMenu = () => {
-        setMobileMenu(!mobileMenu);
-    };
+    const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
+    const toggleMobileMenu = () => setMobileMenuOpen((open) => !open);
 
     return (
-        <nav className={`${sticky ? 'dark-nav' : ''}`}>
-            <Link to='hero' smooth={true} offset={0} duration={500}>
-                <img src={logo} alt="Logo" className='logo' />
+        <nav className={sticky ? 'dark-nav' : ''}>
+            <Link
+                to="hero"
+                href="#hero"
+                smooth
+                offset={0}
+                duration={SCROLL_DURATION_MS}
+                className="logo-link"
+                aria-label="Back to top"
+            >
+                <img src={logo} alt="University logo" className="logo" />
             </Link>
-            <ul className={mobileMenu ? 'show-mobile-menu' : ''}>
-                <li>
-                    <Link to='hero' smooth={true} offset={0} duration={500}>Home</Link>
-                </li>
-                <li>
-                    <Link to='program' smooth={true} offset={-260} duration={500}>Program</Link>
-                </li>
-                <li>
-                    <Link to='about' smooth={true} offset={-150} duration={500}>About us</Link>
-                </li>
-                <li>
-                    <Link to='campus' smooth={true} offset={-260} duration={500}>Campus</Link>
-                </li>
-                <li>
-                    <Link to='testimonials' smooth={true} offset={-260} duration={500}>Testimonials</Link>
-                </li>
-                <li>
-                    <Link to='contact' smooth={true} offset={-260} duration={500} className='btn'>Contact us</Link>
-                </li>
+
+            <ul id="primary-navigation" className={mobileMenuOpen ? 'show-mobile-menu' : ''}>
+                {NAV_LINKS.map(({ to, label, offset, className }) => (
+                    <li key={to}>
+                        <Link
+                            to={to}
+                            href={`#${to}`}
+                            smooth
+                            offset={offset}
+                            duration={SCROLL_DURATION_MS}
+                            className={className}
+                            onClick={closeMobileMenu}
+                        >
+                            {label}
+                        </Link>
+                    </li>
+                ))}
             </ul>
-            <img src={menuIcon} alt="Menu" className='menu-icon' onClick={toggleMenu} />
+
+            <button
+                type="button"
+                className="menu-toggle"
+                onClick={toggleMobileMenu}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="primary-navigation"
+            >
+                <img src={menuIcon} alt="" />
+            </button>
         </nav>
     );
 }

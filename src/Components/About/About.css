@@ -25,20 +25,28 @@
     position: absolute;
     top: 50%;
     left: 50%;
+    padding: 0;
+    border: 0;
+    background: transparent;
     cursor: pointer;
     transform: translate(-50%, -50%);
+}
+
+.play-icon img {
+    display: block;
+    width: 100%;
 }
 
 .about h3 {
     font-weight: 600;
     font-size: 16px;
-    color: #212EA0;
+    color: #212ea0;
 }
 
 .about h2 {
     font-size: 35px;
-    color: #000F38;
-    margin: 10PX 0;
+    color: #000f38;
+    margin: 10px 0;
     max-width: 400px;
 }
 
@@ -62,5 +70,4 @@
     .about-right {
         flex-basis: 100%;
     }
-
 }

@@ -13,7 +13,6 @@
     margin: 20px;
 }
 
-
 /* -------Media Query ----------*/
 @media (max-width: 600px) {
     .footer {
@@ -28,5 +27,4 @@
     .footer ul {
         margin-top: 10px;
     }
-
 }

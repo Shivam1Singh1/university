@@ -12,7 +12,7 @@
 }
 
 .contact-col h3 {
-    color: #000F38;
+    color: #000f38;
     font-weight: 500;
     font-size: 25px;
     display: flex;
@@ -41,6 +41,10 @@
     margin-right: 10px;
 }
 
+.contact-col ul li address {
+    font-style: normal;
+}
+
 .contact form input,
 .contact form textarea {
     display: block;
@@ -59,6 +63,23 @@
     margin: 20px 0;
 }
 
+.contact form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Honeypot field: off-screen for humans, still submitted for bots to trip over. */
+.contact form .hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
 
 /* -------Media Query ----------*/
 @media (max-width: 700px) {

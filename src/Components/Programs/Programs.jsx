@@ -1,38 +1,29 @@
-import React from 'react';
-import './programs.css';
-import program1 from '../../assets/program-1.png';
-import program2 from '../../assets/program-2.png';
-import program3 from '../../assets/program-3.png';
-import programIcon1 from '../../assets/program-icon-1.png';
-import programIcon2 from '../../assets/program-icon-2.png';
-import programIcon3 from '../../assets/program-icon-3.png';
+import './Programs.css';
+import { PROGRAMS, PROGRAM_SIZES } from '../../data/programs';
 
 const Programs = () => {
     return (
-        <div className='programs'>
-            <div className="program">
-                <img src={program1} alt="Graduation Degree Program" />
-                <div className="captain">
-                    <img src={programIcon1} alt="Graduation Degree Icon" />
-                    <p>Graduation Degree</p>
+        <section className="programs" id="program">
+            {PROGRAMS.map(({ name, image, srcSet, icon, width, height }) => (
+                <div className="program" key={name}>
+                    <img
+                        src={image}
+                        srcSet={srcSet}
+                        sizes={PROGRAM_SIZES}
+                        width={width}
+                        height={height}
+                        alt={`${name} program`}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <div className="caption">
+                        <img src={icon} alt="" width="60" height="60" />
+                        <p>{name}</p>
+                    </div>
                 </div>
-            </div>
-            <div className="program">
-                <img src={program2} alt="Master Degree Program" />
-                <div className="captain">
-                    <img src={programIcon2} alt="Master Degree Icon" />
-                    <p>Master Degree</p>
-                </div>
-            </div>
-            <div className="program">
-                <img src={program3} alt="Post Graduation Degree Program" />
-                <div className="captain">
-                    <img src={programIcon3} alt="Post Graduation Degree Icon" />
-                    <p>Post Graduation Degree</p>
-                </div>
-            </div>
-        </div>
+            ))}
+        </section>
     );
-}
+};
 
 export default Programs;

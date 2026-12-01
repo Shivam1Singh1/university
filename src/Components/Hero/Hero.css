@@ -1,20 +1,39 @@
 .hero {
+    position: relative;
+    isolation: isolate;
     width: 100%;
     min-height: 100vh;
-    background:
-        linear-gradient(rgba(8, 0, 58, 0.7), rgba(8, 0, 58, 0.7)),
-        url('../../assets/hero.png');
-    background-size: cover;
-    background-position: center;
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+/* A real <img>, not a CSS background, so it can carry srcset and preload as the LCP. */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(8, 0, 58, 0.7), rgba(8, 0, 58, 0.7));
+    z-index: 1;
+}
+
 .hero-text {
+    position: relative;
+    z-index: 2;
     max-width: 800px;
     text-align: center;
+    padding: 0 20px;
 }
 
 .hero-text h1 {
@@ -40,6 +59,7 @@
         font-size: 30px;
         max-width: 400px;
     }
+
     .hero-text p {
         font-size: 14px;
         margin: 15px auto 30px;

@@ -1,83 +1,142 @@
-import React from 'react';
+import { useState } from 'react';
 import './Contact.css';
 import msgIcon from '../../assets/msg-icon.png';
 import mailIcon from '../../assets/mail-icon.png';
 import phoneIcon from '../../assets/phone-icon.png';
 import locationIcon from '../../assets/location-icon.png';
 import whiteArrow from '../../assets/white-arrow.png';
+import { CONTACT } from '../../data/site';
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
+// Read at call time rather than module scope so the value is not frozen at import.
+const getAccessKey = () => import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
 const Contact = () => {
-    const [result, setResult] = React.useState("");
+    const [status, setStatus] = useState('');
+    const [submitting, setSubmitting] = useState(false);
 
     const onSubmit = async (event) => {
         event.preventDefault();
-        setResult("Sending....");
-        const formData = new FormData(event.target);
-        formData.append("access_key", "efc4873c-59fb-4cca-ba5e-b8333ba5f50b");
+        const form = event.target;
 
-        const response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            body: formData
-        });
+        const accessKey = getAccessKey();
 
-        const data = await response.json();
+        if (!accessKey) {
+            setStatus('The contact form is not configured. Please set VITE_WEB3FORMS_ACCESS_KEY.');
+            return;
+        }
 
-        if (data.success) {
-            setResult("Form Submitted Successfully");
-            event.target.reset();
-        } else {
-            console.log("Error", data);
-            setResult(data.message);
+        setSubmitting(true);
+        setStatus('Sending...');
+
+        const formData = new FormData(form);
+        formData.append('access_key', accessKey);
+
+        try {
+            const response = await fetch(WEB3FORMS_ENDPOINT, { method: 'POST', body: formData });
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                setStatus('Form submitted successfully. We will be in touch shortly.');
+                form.reset();
+            } else {
+                setStatus(data.message || 'Something went wrong. Please try again.');
+            }
+        } catch {
+            // Without this the UI would stay stuck on "Sending..." after a network failure.
+            setStatus('We could not reach the server. Please check your connection and try again.');
+        } finally {
+            setSubmitting(false);
         }
     };
 
+    // The hidden "botcheck" field is a honeypot; Web3Forms drops submissions that fill it.
     return (
-        <div className='contact'>
+        <section className="contact" id="contact">
             <div className="contact-col">
                 <h3>
                     Send us a message
-                    <img src={msgIcon} alt="Message Icon" />
+                    <img src={msgIcon} alt="" />
                 </h3>
                 <p>
-                    Thank you for your support! Your feedback is crucial for our college's growth.
-                    Take a moment to share your thoughts; together, we can enhance our services,
-                    ensuring your satisfaction. Your input is valued, and we eagerly await hearing from you soon!
+                    Thank you for your support! Your feedback is crucial for our college&apos;s
+                    growth. Take a moment to share your thoughts; together, we can enhance our
+                    services, ensuring your satisfaction. Your input is valued, and we eagerly await
+                    hearing from you soon!
                 </p>
                 <ul>
                     <li>
-                        <img src={mailIcon} alt="Mail Icon" />
-                        Contact@shivamsingh16mar@gmail.com
+                        <img src={mailIcon} alt="" />
+                        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
                     </li>
                     <li>
-                        <img src={phoneIcon} alt="Phone Icon" />
-                        +91 2917 2281
+                        <img src={phoneIcon} alt="" />
+                        <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
                     </li>
                     <li>
-                        <img src={locationIcon} alt="Location Icon" />
-                        15 Walton City, Miami<br />
-                        01-425, United States
+                        <img src={locationIcon} alt="" />
+                        <address>
+                            {CONTACT.street}
+                            <br />
+                            {CONTACT.region}
+                        </address>
                     </li>
                 </ul>
             </div>
             <div className="contact-col">
                 <form onSubmit={onSubmit}>
-                    <label>Your Name</label>
-                    <input type="text" name='name' placeholder='Enter your name' required />
+                    <label htmlFor="contact-name">Your Name</label>
+                    <input
+                        id="contact-name"
+                        type="text"
+                        name="name"
+                        placeholder="Enter your name"
+                        autoComplete="name"
+                        required
+                    />
 
-                    <label>Phone Number</label>
-                    <input type="tel" name='phone' placeholder='Enter your mobile number' required />
+                    <label htmlFor="contact-email">Your Email</label>
+                    <input
+                        id="contact-email"
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autoComplete="email"
+                        required
+                    />
 
-                    <label>Your Message</label>
-                    <textarea name="message" rows="6" placeholder='Enter your message' required></textarea>
+                    <label htmlFor="contact-phone">Phone Number</label>
+                    <input
+                        id="contact-phone"
+                        type="tel"
+                        name="phone"
+                        placeholder="Enter your mobile number"
+                        autoComplete="tel"
+                        required
+                    />
 
-                    <button type='submit' className='btn dark-btn'>
-                        Submit now
-                        <img src={whiteArrow} alt="White Arrow" />
+                    <label htmlFor="contact-message">Your Message</label>
+                    <textarea
+                        id="contact-message"
+                        name="message"
+                        rows="6"
+                        placeholder="Enter your message"
+                        required
+                    />
+
+                    <input type="checkbox" name="botcheck" className="hidden" tabIndex="-1" />
+
+                    <button type="submit" className="btn dark-btn" disabled={submitting}>
+                        {submitting ? 'Sending...' : 'Submit now'}
+                        <img src={whiteArrow} alt="" />
                     </button>
                 </form>
-                <span>{result}</span>
+                <span role="status" aria-live="polite">
+                    {status}
+                </span>
             </div>
-        </div>
+        </section>
     );
 };
 

@@ -5,11 +5,21 @@ nav {
     position: fixed;
     top: 0;
     left: 0;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     z-index: 10;
-    cursor: pointer;
+}
+
+/* Explicit columns: the fixed mobile menu leaves the grid flow and would shift the hamburger. */
+.logo-link {
+    grid-column: 1;
+    justify-self: start;
+}
+
+nav ul {
+    grid-column: 2;
+    justify-self: center;
 }
 
 .logo {
@@ -24,12 +34,18 @@ nav ul li {
 }
 
 .dark-nav {
-    background: #212EA0;
+    background: #212ea0;
     transition: 0.5s;
 }
 
-.menu-icon {
+.menu-toggle {
+    grid-column: 3;
+    justify-self: end;
     display: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
 }
 
 /*-----Media Query------*/
@@ -52,7 +68,7 @@ nav ul li {
         position: fixed;
         top: 0;
         right: -200px;
-        background: #212EA0;
+        background: #212ea0;
         z-index: -1;
         width: 200px;
         bottom: 0;
@@ -69,9 +85,13 @@ nav ul li {
         margin: 25px 40px;
     }
 
-    .menu-icon {
+    .menu-toggle {
         display: block;
         width: 30px;
-        cursor: pointer;
+    }
+
+    .menu-toggle img {
+        display: block;
+        width: 100%;
     }
 }

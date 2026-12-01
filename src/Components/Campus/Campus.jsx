@@ -1,24 +1,31 @@
-import React from 'react';
+import { Link } from 'react-scroll';
 import './Campus.css';
-import gallery1 from '../../assets/gallery-1.png';
-import gallery2 from '../../assets/gallery-2.png';
-import gallery3 from '../../assets/gallery-3.png';
-import gallery4 from '../../assets/gallery-4.png';
+import { GALLERY, GALLERY_DIMENSIONS, GALLERY_SIZES } from '../../data/gallery';
 import whiteArrow from '../../assets/white-arrow.png';
 
 const Campus = () => {
+    // "See More" points at the enquiry form because no dedicated gallery page exists yet.
     return (
-        <div className="campus">
+        <section className="campus" id="campus">
             <div className="gallery">
-                <img src={gallery1} alt="Gallery Image 1" />
-                <img src={gallery2} alt="Gallery Image 2" />
-                <img src={gallery3} alt="Gallery Image 3" />
-                <img src={gallery4} alt="Gallery Image 4" />
+                {GALLERY.map(({ id, image, srcSet, alt }) => (
+                    <img
+                        key={id}
+                        src={image}
+                        srcSet={srcSet}
+                        sizes={GALLERY_SIZES}
+                        width={GALLERY_DIMENSIONS.width}
+                        height={GALLERY_DIMENSIONS.height}
+                        alt={alt}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                ))}
             </div>
-            <button className="botn">
-                See More <img src={whiteArrow} alt="White Arrow" />
-            </button>
-        </div>
+            <Link to="contact" href="#contact" smooth offset={-260} duration={500} className="botn">
+                See More <img src={whiteArrow} alt="" width="20" height="20" />
+            </Link>
+        </section>
     );
 };
 

@@ -1,14 +1,18 @@
-import React from 'react'
-import './Footer.css'
+import './Footer.css';
+import { SITE } from '../../data/site';
 
 const Footer = () => {
     return (
-        <div className='footer'>
-            <p>@ 2025 Edusity. All rights reserved.</p>
-            <ul><li>Terms of Services</li>
-                <li>Privacy Policy</li></ul>
-        </div>
-    )
-}
+        <footer className="footer">
+            <p>
+                &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            </p>
+            <ul>
+                <li>Terms of Service</li>
+                <li>Privacy Policy</li>
+            </ul>
+        </footer>
+    );
+};
 
-export default Footer
+export default Footer;
